@@ -6,17 +6,20 @@ import com.ultimamilla.exception.ResourceNotFoundException;
 import com.ultimamilla.model.Cliente;
 import com.ultimamilla.repository.ClienteRepository;
 import com.ultimamilla.service.ClienteService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class ClienteServiceImpl implements ClienteService {
 
     private final ClienteRepository clienteRepository;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public ClienteServiceImpl(ClienteRepository clienteRepository) {
+        this.clienteRepository = clienteRepository;
+    }
 
     @Override
     public List<ClienteDTO> findAll() {
@@ -68,6 +71,12 @@ public class ClienteServiceImpl implements ClienteService {
     }
 
     private ClienteDTO toDTO(Cliente c) {
-        return new ClienteDTO(c.getId(), c.getNombre(), c.getEmail(), c.getTelefono(), c.getDireccionDefault());
+        ClienteDTO dto = new ClienteDTO();
+        dto.setId(c.getId());
+        dto.setNombre(c.getNombre());
+        dto.setEmail(c.getEmail());
+        dto.setTelefono(c.getTelefono());
+        dto.setDireccionDefault(c.getDireccionDefault());
+        return dto;
     }
 }

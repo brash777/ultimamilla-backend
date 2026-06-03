@@ -5,7 +5,6 @@ import com.ultimamilla.service.RepartidorService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,11 +13,15 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/repartidores")
-@RequiredArgsConstructor
 @Tag(name = "Repartidores", description = "Gestión de repartidores")
 public class RepartidorController {
 
     private final RepartidorService repartidorService;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public RepartidorController(RepartidorService repartidorService) {
+        this.repartidorService = repartidorService;
+    }
 
     @GetMapping
     @Operation(summary = "Listar todos los repartidores")

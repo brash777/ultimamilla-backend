@@ -7,17 +7,20 @@ import com.ultimamilla.exception.ResourceNotFoundException;
 import com.ultimamilla.model.Vehiculo;
 import com.ultimamilla.repository.VehiculoRepository;
 import com.ultimamilla.service.VehiculoService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class VehiculoServiceImpl implements VehiculoService {
 
     private final VehiculoRepository vehiculoRepository;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public VehiculoServiceImpl(VehiculoRepository vehiculoRepository) {
+        this.vehiculoRepository = vehiculoRepository;
+    }
 
     @Override
     public List<VehiculoDTO> findAll() {
@@ -78,6 +81,12 @@ public class VehiculoServiceImpl implements VehiculoService {
     }
 
     private VehiculoDTO toDTO(Vehiculo v) {
-        return new VehiculoDTO(v.getId(), v.getPlaca(), v.getTipo(), v.getCapacidadKg(), v.isDisponible());
+        VehiculoDTO dto = new VehiculoDTO();
+        dto.setId(v.getId());
+        dto.setPlaca(v.getPlaca());
+        dto.setTipo(v.getTipo());
+        dto.setCapacidadKg(v.getCapacidadKg());
+        dto.setDisponible(v.isDisponible());
+        return dto;
     }
 }

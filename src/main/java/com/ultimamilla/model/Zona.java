@@ -1,36 +1,26 @@
 package com.ultimamilla.model;
 
 import jakarta.validation.constraints.NotBlank;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-/**
- * Representa una zona geográfica de reparto.
- * Colección: zonas
- */
-@Getter
-@Setter
-@NoArgsConstructor
 @Document(collection = "zonas")
 public class Zona {
-
-    @Id
-    private String id;
-
-    @NotBlank(message = "El nombre de la zona es obligatorio")
-    private String nombre;
-
+    @Id private String id;
+    @NotBlank private String nombre;
     private String codigoPostal;
+    @NotBlank private String ciudad;
 
-    @NotBlank(message = "La ciudad es obligatoria")
-    private String ciudad;
-
+    public Zona() {}
     public Zona(String nombre, String codigoPostal, String ciudad) {
-        this.nombre = nombre;
-        this.codigoPostal = codigoPostal;
-        this.ciudad = ciudad;
+        this.nombre = nombre; this.codigoPostal = codigoPostal; this.ciudad = ciudad;
     }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public String getCodigoPostal() { return codigoPostal; }
+    public void setCodigoPostal(String codigoPostal) { this.codigoPostal = codigoPostal; }
+    public String getCiudad() { return ciudad; }
+    public void setCiudad(String ciudad) { this.ciudad = ciudad; }
 }

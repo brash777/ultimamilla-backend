@@ -6,7 +6,6 @@ import com.ultimamilla.service.VehiculoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,11 +14,15 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/vehiculos")
-@RequiredArgsConstructor
 @Tag(name = "Vehículos", description = "Gestión de vehículos de reparto")
 public class VehiculoController {
 
     private final VehiculoService vehiculoService;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public VehiculoController(VehiculoService vehiculoService) {
+        this.vehiculoService = vehiculoService;
+    }
 
     @GetMapping
     @Operation(summary = "Listar todos los vehículos")

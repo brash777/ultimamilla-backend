@@ -9,7 +9,6 @@ import com.ultimamilla.service.RutaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,12 +17,17 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/rutas")
-@RequiredArgsConstructor
 @Tag(name = "Rutas", description = "Gestión de rutas de reparto")
 public class RutaController {
 
     private final RutaService rutaService;
     private final GoogleMapsService googleMapsService;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public RutaController(RutaService rutaService, GoogleMapsService googleMapsService) {
+        this.rutaService = rutaService;
+        this.googleMapsService = googleMapsService;
+    }
 
     @GetMapping
     @Operation(summary = "Listar todas las rutas")

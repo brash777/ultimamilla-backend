@@ -9,8 +9,8 @@ import com.ultimamilla.model.Pedido;
 import com.ultimamilla.repository.PagoRepository;
 import com.ultimamilla.repository.PedidoRepository;
 import com.ultimamilla.service.PagoService;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -21,13 +21,19 @@ import java.util.stream.Collectors;
  * Implementación del servicio de pagos.
  * Simula integración con un sistema de pagos externo (valida pago).
  */
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class PagoServiceImpl implements PagoService {
+
+    private static final Logger log = LoggerFactory.getLogger(PagoServiceImpl.class);
 
     private final PagoRepository pagoRepository;
     private final PedidoRepository pedidoRepository;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public PagoServiceImpl(PagoRepository pagoRepository, PedidoRepository pedidoRepository) {
+        this.pagoRepository = pagoRepository;
+        this.pedidoRepository = pedidoRepository;
+    }
 
     @Override
     public PagoDTO crearPago(PagoDTO dto) {

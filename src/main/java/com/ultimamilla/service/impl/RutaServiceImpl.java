@@ -10,14 +10,12 @@ import com.ultimamilla.exception.ResourceNotFoundException;
 import com.ultimamilla.model.*;
 import com.ultimamilla.repository.*;
 import com.ultimamilla.service.RutaService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class RutaServiceImpl implements RutaService {
 
     private final RutaRepository rutaRepository;
@@ -25,6 +23,17 @@ public class RutaServiceImpl implements RutaService {
     private final RepartidorRepository repartidorRepository;
     private final VehiculoRepository vehiculoRepository;
     private final PedidoRepository pedidoRepository;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public RutaServiceImpl(RutaRepository rutaRepository, ZonaRepository zonaRepository,
+                           RepartidorRepository repartidorRepository, VehiculoRepository vehiculoRepository,
+                           PedidoRepository pedidoRepository) {
+        this.rutaRepository = rutaRepository;
+        this.zonaRepository = zonaRepository;
+        this.repartidorRepository = repartidorRepository;
+        this.vehiculoRepository = vehiculoRepository;
+        this.pedidoRepository = pedidoRepository;
+    }
 
     @Override
     public List<RutaDTO> findAll() {

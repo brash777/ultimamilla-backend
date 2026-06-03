@@ -2,8 +2,8 @@ package com.ultimamilla.service.impl;
 
 import com.ultimamilla.model.Pedido;
 import com.ultimamilla.service.NotificacionService;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
@@ -12,12 +12,17 @@ import org.springframework.stereotype.Service;
  * Implementación del servicio de notificaciones por email (SMTP).
  * Integración con Sistema de Notificaciones según diagrama de despliegue.
  */
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class NotificacionServiceImpl implements NotificacionService {
 
+    private static final Logger log = LoggerFactory.getLogger(NotificacionServiceImpl.class);
+
     private final JavaMailSender mailSender;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public NotificacionServiceImpl(JavaMailSender mailSender) {
+        this.mailSender = mailSender;
+    }
 
     @Override
     public void notificarPedidoCreado(Pedido pedido) {

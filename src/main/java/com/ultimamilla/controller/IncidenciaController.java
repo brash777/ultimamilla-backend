@@ -6,7 +6,6 @@ import com.ultimamilla.service.IncidenciaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,11 +14,15 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/incidencias")
-@RequiredArgsConstructor
 @Tag(name = "Incidencias", description = "Gestión de incidencias durante entregas")
 public class IncidenciaController {
 
     private final IncidenciaService incidenciaService;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public IncidenciaController(IncidenciaService incidenciaService) {
+        this.incidenciaService = incidenciaService;
+    }
 
     @GetMapping
     @Operation(summary = "Listar todas las incidencias")

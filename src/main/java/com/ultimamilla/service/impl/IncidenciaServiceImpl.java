@@ -10,19 +10,24 @@ import com.ultimamilla.repository.IncidenciaRepository;
 import com.ultimamilla.repository.PedidoRepository;
 import com.ultimamilla.repository.RepartidorRepository;
 import com.ultimamilla.service.IncidenciaService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class IncidenciaServiceImpl implements IncidenciaService {
 
     private final IncidenciaRepository incidenciaRepository;
     private final PedidoRepository pedidoRepository;
     private final RepartidorRepository repartidorRepository;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public IncidenciaServiceImpl(IncidenciaRepository incidenciaRepository, PedidoRepository pedidoRepository, RepartidorRepository repartidorRepository) {
+        this.incidenciaRepository = incidenciaRepository;
+        this.pedidoRepository = pedidoRepository;
+        this.repartidorRepository = repartidorRepository;
+    }
 
     @Override
     public List<IncidenciaDTO> findAll() {

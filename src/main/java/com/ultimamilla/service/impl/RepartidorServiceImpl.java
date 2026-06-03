@@ -8,18 +8,22 @@ import com.ultimamilla.model.Zona;
 import com.ultimamilla.repository.RepartidorRepository;
 import com.ultimamilla.repository.ZonaRepository;
 import com.ultimamilla.service.RepartidorService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class RepartidorServiceImpl implements RepartidorService {
 
     private final RepartidorRepository repartidorRepository;
     private final ZonaRepository zonaRepository;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public RepartidorServiceImpl(RepartidorRepository repartidorRepository, ZonaRepository zonaRepository) {
+        this.repartidorRepository = repartidorRepository;
+        this.zonaRepository = zonaRepository;
+    }
 
     @Override
     public List<RepartidorDTO> findAll() {

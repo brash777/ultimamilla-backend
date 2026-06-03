@@ -2,8 +2,8 @@ package com.ultimamilla.service.impl;
 
 import com.ultimamilla.dto.RutaOptimizadaDTO;
 import com.ultimamilla.service.GoogleMapsService;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -16,12 +16,17 @@ import java.util.Map;
  * Integración con Google Maps Directions API y Geocoding API.
  * Consulta rutas y coordenadas para optimizar las entregas.
  */
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class GoogleMapsServiceImpl implements GoogleMapsService {
 
+    private static final Logger log = LoggerFactory.getLogger(GoogleMapsServiceImpl.class);
+
     private final RestTemplate restTemplate;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public GoogleMapsServiceImpl(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
 
     @Value("${google.maps.api.key}")
     private String apiKey;

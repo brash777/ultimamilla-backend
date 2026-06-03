@@ -5,7 +5,6 @@ import com.ultimamilla.service.ZonaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,11 +13,15 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/zonas")
-@RequiredArgsConstructor
 @Tag(name = "Zonas", description = "Gestión de zonas geográficas de reparto")
 public class ZonaController {
 
     private final ZonaService zonaService;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public ZonaController(ZonaService zonaService) {
+        this.zonaService = zonaService;
+    }
 
     @GetMapping
     @Operation(summary = "Listar todas las zonas")

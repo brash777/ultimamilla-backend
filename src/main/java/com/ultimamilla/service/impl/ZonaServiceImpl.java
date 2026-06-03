@@ -6,17 +6,20 @@ import com.ultimamilla.exception.ResourceNotFoundException;
 import com.ultimamilla.model.Zona;
 import com.ultimamilla.repository.ZonaRepository;
 import com.ultimamilla.service.ZonaService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class ZonaServiceImpl implements ZonaService {
 
     private final ZonaRepository zonaRepository;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public ZonaServiceImpl(ZonaRepository zonaRepository) {
+        this.zonaRepository = zonaRepository;
+    }
 
     @Override
     public List<ZonaDTO> findAll() {
@@ -57,6 +60,11 @@ public class ZonaServiceImpl implements ZonaService {
     }
 
     private ZonaDTO toDTO(Zona z) {
-        return new ZonaDTO(z.getId(), z.getNombre(), z.getCodigoPostal(), z.getCiudad());
+        ZonaDTO dto = new ZonaDTO();
+        dto.setId(z.getId());
+        dto.setNombre(z.getNombre());
+        dto.setCodigoPostal(z.getCodigoPostal());
+        dto.setCiudad(z.getCiudad());
+        return dto;
     }
 }

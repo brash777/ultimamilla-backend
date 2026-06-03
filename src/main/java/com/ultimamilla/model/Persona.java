@@ -2,28 +2,20 @@ package com.ultimamilla.model;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-/**
- * Clase base abstracta. Los campos tienen getters/setters explícitos
- * para garantizar compatibilidad con Lombok en subclases MongoDB.
- */
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
 public abstract class Persona {
+    @NotBlank private String nombre;
+    @Email @NotBlank private String email;
+    @NotBlank private String telefono;
 
-    @NotBlank(message = "El nombre es obligatorio")
-    private String nombre;
-
-    @Email(message = "El email debe tener un formato válido")
-    @NotBlank(message = "El email es obligatorio")
-    private String email;
-
-    @NotBlank(message = "El teléfono es obligatorio")
-    private String telefono;
+    public Persona() {}
+    public Persona(String nombre, String email, String telefono) {
+        this.nombre = nombre; this.email = email; this.telefono = telefono;
+    }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
 }

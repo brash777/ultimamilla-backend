@@ -6,7 +6,6 @@ import com.ultimamilla.service.PagoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,11 +14,15 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/pagos")
-@RequiredArgsConstructor
 @Tag(name = "Pagos", description = "Gestión y validación de pagos (Sistema de Pagos externo)")
 public class PagoController {
 
     private final PagoService pagoService;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public PagoController(PagoService pagoService) {
+        this.pagoService = pagoService;
+    }
 
     @PostMapping
     @Operation(summary = "Crear pago para un pedido")

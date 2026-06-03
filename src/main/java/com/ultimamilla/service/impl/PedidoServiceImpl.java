@@ -11,21 +11,28 @@ import com.ultimamilla.repository.ClienteRepository;
 import com.ultimamilla.repository.PedidoRepository;
 import com.ultimamilla.service.NotificacionService;
 import com.ultimamilla.service.PedidoService;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Slf4j
 @Service
-@RequiredArgsConstructor
 public class PedidoServiceImpl implements PedidoService {
+
+    private static final Logger log = LoggerFactory.getLogger(PedidoServiceImpl.class);
 
     private final PedidoRepository pedidoRepository;
     private final ClienteRepository clienteRepository;
     private final NotificacionService notificacionService;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public PedidoServiceImpl(PedidoRepository pedidoRepository, ClienteRepository clienteRepository, NotificacionService notificacionService) {
+        this.pedidoRepository = pedidoRepository;
+        this.clienteRepository = clienteRepository;
+        this.notificacionService = notificacionService;
+    }
 
     @Override
     public List<PedidoDTO> findAll() {
@@ -121,7 +128,14 @@ public class PedidoServiceImpl implements PedidoService {
         }
         if (p.getPaquetes() != null) {
             dto.setPaquetes(p.getPaquetes().stream()
-                    .map(pk -> new PaqueteDTO(pk.getId(), pk.getPeso(), pk.getDimensiones(), pk.getDescripcion()))
+                    .map(pk -> {
+                        PaqueteDTO pkDto = new PaqueteDTO();
+                        pkDto.setId(pk.getId());
+                        pkDto.setPeso(pk.getPeso());
+                        pkDto.setDimensiones(pk.getDimensiones());
+                        pkDto.setDescripcion(pk.getDescripcion());
+                        return pkDto;
+                    })
                     .collect(Collectors.toList()));
         }
         if (p.getRuta() != null) {
